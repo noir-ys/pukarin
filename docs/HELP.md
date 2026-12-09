@@ -27,14 +27,16 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 
 ```text
 展開フォルダ/
-├── pukarin.exe          # アプリ本体（単一実行バイナリ）
-├── README.md            # アプリ概要・クイックスタート
+├── pukarin.exe                  # アプリ本体（単一実行バイナリ）
+├── README.md                    # アプリ概要・クイックスタート
+├── LICENSE                      # 利用規約・ライセンス
+├── THIRD_PARTY_LICENSES.txt     # サードパーティ OSS ライセンス一覧
 ├── docs/
-│   └── HELP.md          # このヘルプページ
+│   └── HELP.md                  # このヘルプページ
 ├── assets/
-│   └── logo.png         # ロゴ画像
+│   └── logo.png                 # ロゴ画像
 └── sample/
-    └── pukarin.db       # 2年分の動作確認用サンプルデータベース
+    └── pukarin.db               # 2年分の動作確認用サンプルデータベース
 ```
 
 ### 自動生成されるデータと保存場所
