@@ -1,0 +1,6 @@
+# OS 固有の一時ファイル
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
