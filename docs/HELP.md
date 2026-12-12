@@ -1,6 +1,6 @@
 [← README に戻る](../README.md)
 
-# ぷかりん (PukaRin) v0.2-beta ヘルプページ
+# ぷかりん (PukaRin) v0.3-beta ヘルプページ
 
 FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (PukaRin)** の各機能と使い方をまとめた公式ガイドです。  
 通常利用における導入手順から、ログの取り込み、ダッシュボード分析、各種マスタ設定、外観カスタマイズ、トラブル対処まで順に解説します。
@@ -18,12 +18,13 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 7. [マスタ管理（「管理 ▾」メニュー）](#7-マスタ管理管理-メニュー)
 8. [外観カスタマイズと「ぷかりんについて」](#8-外観カスタマイズとぷかりんについて)
 9. [よくある質問（FAQ）・トラブルシューティング](#9-よくある質問faqトラブルシューティング)
+10. [English Quick Guide](#10-english-quick-guide)
 
 ---
 
 ## 1. 導入とファイル構成
 
-配布 ZIP（`PukaRin-v0.2-beta-win64.zip`）を展開すると、次のファイル・フォルダ構成になります。
+配布 ZIP（`PukaRin-v0.3-beta-win64.zip`）を展開すると、次のファイル・フォルダ構成になります。
 
 ```text
 展開フォルダ/
@@ -92,9 +93,10 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 1. **入力方式を選ぶ**:
    - **コピペで登録**: ゲーム画面のチャットログから潜水艦の探索報告部分をコピーし、入力欄へ直接貼り付けます（テキストファイルとして保存する必要はありません）。
    - **ファイル選択で登録**: コピーして保存したログファイル（`.txt` 等）をドラッグ＆ドロップするか、「ファイルを選択」から読み込みます（複数ファイル選択・UTF-8 / UTF-16 / Shift-JIS の文字コード自動判別に対応）。
-2. **対象日付を確認・指定する**:
+2. **対象日付・プレイヤー補完を確認・指定する**:
    - ゲーム内チャットログには日付が含まれないため、画面上のカレンダーで取り込むログの日付を指定します（初期値は「今日」）。
    - ログ行の `[HH:MM]` に指定日付が補完されます。時刻表示をオフにしている場合（時刻なし行）は、指定日付の `00:00` として扱われます。
+   - **英語版 FFXIV クライアントのログ**（`You obtain ...` / `... subaquatic voyage finalized.` 等）もそのまま取り込めます。英語ログには行内にプレイヤー名が含まれないため、ファイル名や登録済み潜水艦マスタから自動でプレイヤー名を解決します。未登録の潜水艦を含む英語ログをコピペ登録する場合は、「プレイヤー補完（英語ログの未登録艦用・任意）」を指定してください。
 3. **「プレビュー確認」を押す**:
    - DB へ書き込む前に、解析された探索完了件数・ランクアップ情報・取得アイテムの内訳・重複有無を一覧で確認できます。
 4. **「登録を実行」を押す**:
@@ -144,7 +146,7 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
   - データの保存期間と総レコード数、直近 1 週間・2 週間・1 か月の収支合計、1 日平均 / 1 航海平均、FC 別収支ランキング、集計対象資源の取得割合ドーナツグラフ、各艦の現在ランクと最終帰還日を確認できます。
 - **傾向 KPI・インサイトカード**:
   - 前週比・前月比、1 日平均＆30 日換算ペース予測、1 航海中央値、最高記録、0 ギル率を表示します。
-  - データから自動生成された日本語の傾向コメント（インサイトカード）は、緑（好調）・黄（注意）・青（参考）で色分けされています（「色の見方」ボタンで確認可能）。**カードをクリックすると対応する詳細分析タブへ自動で切り替わりスクロールします。**
+  - データから自動生成された表示言語対応（日本語 / 英語）の傾向コメント（インサイトカード）は、緑（好調）・黄（注意）・青（参考）で色分けされています（「色の見方」ボタンで確認可能）。**カードをクリックすると対応する詳細分析タブへ自動で切り替わりスクロールします。**
 
 ### 4.4 詳細分析タブ（8 種類）の活用ポイント
 1. **推移・トップ/ワースト10**: 日別 / 週別 / 月別、FC 別 / 潜水艦別 / Player 別を切り替えられます。稼働量（航海回数）と効率（1 航海平均）の要因分解グラフや、**トップ10 / ワースト10** 推移を比較できます。
@@ -218,8 +220,12 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 ### 7.4 資源 マスタ
 - ログ取り込み時に登場した資源が一覧表示されます（手動追加も可能）。
 - **単価（ギル）**: マケボ売価や NPC 売却価格（例: 換金アイテムの売値）を設定すると、収支金額が自動計算されます。
-- **別名**: サマリ表などのヘッダに表示する短縮名を設定できます（空欄時は資源名が使われます）。
+- **別名 / 英語別名**: 日本語モード用・英語モード用のサマリ表ヘッダ短縮名を設定できます（日本語別名の空欄時は資源名、英語別名の空欄時は定番辞書または資源名が補完されます）。
+- **HQ 表記の自動統一**: ログ末尾の HQ 外字記号は文字化け防止のため半角スペース＋`HQ`（例: `クリスタル HQ`）へ自動で統一されます。
 - **集計対象チェックボックス**: **ここが ON になっている資源のみ** がダッシュボードやサマリの収支集計・資源割合の対象になります。換金用の金策アイテムだけを ON にし、育成や個人消費用の素材は OFF にしておく使い方がおすすめです。
+- **資源の統合（重複した日英マスタを 1 つにまとめる）**:
+  - 日本語ログと英語ログの両方を取り込んだ場合など、同じアイテムが別々の資源として登録されたときに統合できます。
+  - 画面内の「資源を統合（マージ）」欄で **統合元** と **統合先** を選択し、**「統合内容を確認」** を押すと影響する過去ログ件数などをプレビュー確認できます。**「統合を実行」** すると過去ログが統合先へ付け替えられ（同一航海内重複は数量合算）、統合元の名前は「認識別名」として自動記憶されるため、次回以降も自動で統合先に紐づきます。
 
 ### 7.5 DB初期化
 - 「データベースを初期化する」を実行すると、すべてのデータが消去され、空の初期データベースとして再作成されます。
@@ -230,13 +236,14 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 ## 8. 外観カスタマイズと「ぷかりんについて」
 
 ### 8.1 テーマ・表示設定
-ヘッダー右端の **パレットアイコン**、または **「管理 ▾」→「テーマ・表示設定」** から開きます。設定内容はデータベースへ保存されるため、次回起動時も維持されます。
+ヘッダー右側の **`EN` / `日本語` ボタン** で表示言語をワンクリック切り替えできます。また、**パレットアイコン** または **「管理 ▾」→「テーマ・表示設定」** から詳しい表示カスタマイズを開けます（設定内容はデータベースへ保存されるため、次回起動時も維持されます）。
+- **表示言語**: 「自動（ブラウザ/OS 言語に従う）」「日本語」「English」から選べます。ダッシュボード・サマリ・インサイト・グラフ・CSV 出力まで表示言語に合わせて切り替わります。
 - **カラーモード**: 「ライト」「ダーク」「システム設定に従う（Windows の設定に自動連動）」から選べます。
 - **カラーカスタマイズ**: ボタンなどに使われる「アクセントカラー」と上部バーの「ヘッダーカラー」を、プリセット色またはカラーピッカーで自由に変更できます。
 - **フォント・文字サイズ**: 7 種類のフォントプリセットに加え、PC にインストールされている任意のフォント名を直接入力して適用できます。文字サイズも「小 / 標準 / 大」から選択可能です。
 
 ### 8.2 ぷかりんについて
-**「管理 ▾」→「ぷかりんについて」** から、ロゴ・アプリ紹介・バージョン表記（`v0.2-beta`）・開発者情報（Noir Ys / X: `@noir_ys_`）を確認できます。
+**「管理 ▾」→「ぷかりんについて」** から、ロゴ・アプリ紹介・バージョン表記（`v0.3-beta`）・開発者情報（Noir Ys / X: `@noir_ys_`）を確認できます。
 
 ---
 
@@ -288,6 +295,26 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 いいえ、`pukarin_summary.csv` / `pukarin_dump.csv` / `pukarin_pivot.csv` はすべて **UTF-8（BOM 付き）** で保存されるため、そのまま Excel でダブルクリックしても文字化けせずに開けます。
 
 </details>
+
+---
+
+## 10. English Quick Guide
+
+1. **Launch & Language Switching**:
+   - Extract `PukaRin-v0.3-beta-win64.zip` into a dedicated folder and double-click `pukarin.exe` (or run `.\pukarin.exe -db .\sample\pukarin.db` to preview with sample data).
+   - Click the **`EN` / `日本語`** button in the top-right header to switch immediately between English and Japanese, or choose **Auto / 日本語 / English** under **Manage ▾ → Theme & Display Settings**.
+2. **Importing EN & JP Voyage Logs (`Log Register`)**:
+   - Paste chat logs directly (**Paste Log**) or drag & drop / select `.txt` log files (**Select Files**; UTF-8 / UTF-16 / Shift-JIS auto-detected).
+   - Both English (`You obtain ...`, `... subaquatic voyage finalized.`, `... attains rank N!`) and Japanese FFXIV chat logs are supported. Since English log lines omit character names, PukaRin auto-resolves the player from filenames or registered submarines—if importing a new ship by paste, select or enter a **Fallback Player (optional)** before previewing.
+   - Click **Preview** to inspect parsed voyages and duplicates, then confirm import.
+3. **Configuring Prices, English Aliases & Merging Resources (`Manage ▾ → Resources`)**:
+   - Only resources with **Target** checked contribute to Gil totals and Summary columns. Set Gil unit prices and **Alias (EN)** as needed.
+   - If the same item appears separately from JP and EN logs, use **Merge Resources** to preview affected logs and merge the source into the target resource cleanly.
+4. **Excluding Training Submarines (`Manage ▾ → Submarines`)**:
+   - Submarines below the **Training Min Rank** threshold (default `Lv.85`, configurable `0–200`, `0` disables exclusion) are flagged as **Training** and excluded from revenue averages and inactive alerts while preserving raw logs in **Dump**.
+5. **CSV Export & Automatic Backups**:
+   - **Export CSV** in Summary, Dump, or Dashboard Pivot saves UTF-8 with BOM CSV files directly to your `Downloads` folder (matching your selected language headers and aliases).
+   - Every startup automatically backs up existing databases to `backup_db/`.
 
 ---
 

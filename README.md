@@ -2,12 +2,12 @@
   <img src="assets/logo.png" alt="ぷかりん (PukaRin) ロゴ" width="220" />
 </p>
 
-# ぷかりん (PukaRin) v0.2-beta
+# ぷかりん (PukaRin) v0.3-beta
 
-> **ぷかりん (PukaRin)** は、FINAL FANTASY XIV (FFXIV) の潜水艦の探索ログを取り込み、フリーカンパニー・プレイヤー・潜水艦・資源ごとの取得実績や収入金額を管理・分析できる、Windows 向けローカルデスクトップアプリケーションです。
+> **ぷかりん (PukaRin)** は、FINAL FANTASY XIV (FFXIV) の潜水艦の探索ログを取り込み、フリーカンパニー・プレイヤー・潜水艦・資源ごとの取得実績や収入金額を管理・分析できる、Windows 向けローカルデスクトップアプリケーションです。**日本語 / English 両対応（UI ワンクリック切替・英語版ログ取り込み対応）**。
 
 - **アプリ名**: ぷかりん (PukaRin)
-- **現在バージョン**: `v0.2-beta`
+- **現在バージョン**: `v0.3-beta`
 - **開発者**: Noir Ys（X: [@noir_ys_](https://x.com/noir_ys_)）
 
 ---
@@ -26,9 +26,13 @@
 - **単一実行ファイル＆完全ローカル動作**
   - `pukarin.exe` 1つだけで動作し、インストール作業や外部サーバー・外部アカウント連携は一切不要です。
   - データは実行ファイルと同じフォルダの `pukarin.db`（SQLite）に単一ファイル完結で保存されるため、フォルダごとや `.db` ファイル単体でのバックアップ・別 PC への移行も簡単です。
-- **コピペ＆ファイル読み込みで簡単ログ登録**
+- **コピペ＆ファイル読み込みで簡単ログ登録（日英クライアント対応）**
   - ゲーム画面からコピーしたチャットログをそのまま貼り付ける「コピペで登録」と、ログファイルをドラッグ＆ドロップまたは選択する「ファイル選択で登録」（UTF-8 / UTF-16 / Shift-JIS 自動判別）に対応しています。
+  - 日本語ログ・英語クライアントログ（`You obtain ...` / `subaquatic voyage finalized.` 等）の双方を自動判別して取り込めます（英語ログでは潜水艦名等からプレイヤーを自動逆引きし、未登録艦向けの手動補完にも対応）。
   - 登録前に抽出内容をプレビューで確認でき、同じ日時（時分）・内容の一致が見つかった場合は「重複ログ確認ダイアログ」で重複全量を確認したうえで「重複を除いて新規分だけ登録」「重複も含めてすべて登録」「キャンセル」を選べます。
+- **日英バイリンガル UI ＆ 資源マスタ英語別名・統合機能**
+  - ヘッダー右上の `EN` / `日本語` ボタンで表示言語を即時切り替えられ、テーマ設定から「自動 / 日本語 / English」も保存できます。グラフ・インサイト・CSV 出力も表示言語に連動します。
+  - 資源マスタで日本語「別名」と「英語別名」を管理でき、日本語・英語双方のログで別々に登録された同一資源を 1 つへまとめる「資源統合（マージ）」機能を搭載しています。
 - **自由レイアウト＆8種の詳細分析ダッシュボード**
   - 2〜12列の自由グリッドレイアウト編集（ドラッグ＆ドロップ並び替え・縦横リサイズ・高さ自動フィット・パネル表示 ON/OFF・プリセット保存）に対応しています。
   - 期間推移（トップ10 / ワースト10）、安定度分布＆ベスト記録＆休眠検知、潜水艦別パフォーマンス、ランク別変化、年別・月別比較、資源別収益貢献、曜日・時間帯傾向、クロス集計（ピボット）の 8 種類の詳細分析を利用できます。
@@ -55,7 +59,7 @@
 
 ## 🚀 ダウンロードとクイックスタート
 
-1. GitHub の **[Releases](https://github.com/noir-ys/pukarin/releases)** ページから最新版の **`PukaRin-v0.2-beta-win64.zip`** をダウンロードします。
+1. GitHub の **[Releases](https://github.com/noir-ys/pukarin/releases)** ページから最新版の **`PukaRin-v0.3-beta-win64.zip`** をダウンロードします。
 2. ダウンロードした ZIP ファイルを任意のフォルダへ展開（解凍）します。
    > ※ ダウンロードフォルダ直下ではなく、専用のフォルダ（例: `C:\Apps\PukaRin\` やデスクトップの作業フォルダなど）へ展開してご利用ください。
 3. 展開したフォルダ内の **`pukarin.exe`** をダブルクリックして起動します。
@@ -78,10 +82,22 @@
 
 ## ⚠️ ご利用上の注意
 
-- 本アプリは **ベータ版 (`v0.2-beta`)** です。アップデートや大量データ登録の前には、必要に応じて `pukarin.db` または `backup_db/` フォルダを別の場所へ控えとして保管しておくことをおすすめします。
+- 本アプリは **ベータ版 (`v0.3-beta`)** です。アップデートや大量データ登録の前には、必要に応じて `pukarin.db` または `backup_db/` フォルダを別の場所へ控えとして保管しておくことをおすすめします。
 - 本ツールは個人制作の非公式ツールです。ゲームクライアントへの干渉やメモリ読み取り・自動操作等は一切行いません。
 - 記載されている会社名・製品名・システム名などは、各社の商標、または登録商標です。
 - お問い合わせ・フィードバック: Noir Ys（X: [@noir_ys_](https://x.com/noir_ys_)）
+
+---
+
+## 🌐 English Overview
+
+**PukaRin (`v0.3-beta`)** is a portable, offline Windows desktop tool for tracking and analyzing Final Fantasy XIV (FFXIV) Free Company submarine voyages, item drops, and Gil revenue.
+
+- **Single Portable Executable**: Run `pukarin.exe` directly with local SQLite storage (`pukarin.db`), automatic startup backups (`backup_db/`), and no external cloud dependency.
+- **Bilingual UI (Japanese / English)**: Click the `EN` / `日本語` button in the top-right header at any time, or choose **Auto / 日本語 / English** in Theme & Display Settings. Charts, Insights, Reports, and UTF-8 BOM CSV exports follow the active language.
+- **EN & JP Chat Log Import**: Paste chat logs directly or load `.txt` files from either the English or Japanese FFXIV client (`You obtain ...` / `subaquatic voyage finalized.` / `attains rank`), with automatic player reverse-lookup and duplicate preview before saving.
+- **Resource English Aliases & Merge**: Manage both Japanese and English aliases (`Alias (EN)`) per resource and merge duplicate resources recorded across EN/JP logs.
+- **Quick Start**: Download `PukaRin-v0.3-beta-win64.zip` from Releases, extract it to a dedicated folder, and launch `pukarin.exe`. For sample data, run `.\pukarin.exe -db .\sample\pukarin.db`. See **[English Quick Guide (docs/HELP.md)](docs/HELP.md#10-english-quick-guide)** for details.
 
 ---
 
