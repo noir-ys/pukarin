@@ -1,6 +1,6 @@
 [← README に戻る](../README.md)
 
-# ぷかりん (PukaRin) v0.3-beta ヘルプページ
+# ぷかりん (PukaRin) v0.3.1-beta ヘルプページ
 
 FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (PukaRin)** の各機能と使い方をまとめた公式ガイドです。  
 通常利用における導入手順から、ログの取り込み、ダッシュボード分析、各種マスタ設定、外観カスタマイズ、トラブル対処まで順に解説します。
@@ -24,7 +24,7 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 
 ## 1. 導入とファイル構成
 
-配布 ZIP（`PukaRin-v0.3-beta-win64.zip`）を展開すると、次のファイル・フォルダ構成になります。
+配布 ZIP（`PukaRin-v0.3.1-beta-win64.zip`）を展開すると、次のファイル・フォルダ構成になります。
 
 ```text
 展開フォルダ/
@@ -96,7 +96,7 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 2. **対象日付・プレイヤー補完を確認・指定する**:
    - ゲーム内チャットログには日付が含まれないため、画面上のカレンダーで取り込むログの日付を指定します（初期値は「今日」）。
    - ログ行の `[HH:MM]` に指定日付が補完されます。時刻表示をオフにしている場合（時刻なし行）は、指定日付の `00:00` として扱われます。
-   - **英語版 FFXIV クライアントのログ**（`You obtain ...` / `... subaquatic voyage finalized.` 等）もそのまま取り込めます。英語ログには行内にプレイヤー名が含まれないため、ファイル名や登録済み潜水艦マスタから自動でプレイヤー名を解決します。未登録の潜水艦を含む英語ログをコピペ登録する場合は、「プレイヤー補完（英語ログの未登録艦用・任意）」を指定してください。
+   - **英語版 FFXIV クライアントのログ**（`You obtain ...` / `... subaquatic voyage finalized.` 等）もそのまま取り込めます。英語ログには行内にプレイヤー名が含まれないため、ファイル名や登録済み潜水艦マスタから自動でプレイヤー名を解決します（潜水艦名・プレイヤー名は大文字・小文字を区別せず既存マスタへ照合され、正規名へ統一されます）。未登録の潜水艦を含む英語ログをコピペ登録する場合は、「プレイヤー補完（英語ログの未登録艦用・任意）」を指定してください。
 3. **「プレビュー確認」を押す**:
    - DB へ書き込む前に、解析された探索完了件数・ランクアップ情報・取得アイテムの内訳・重複有無を一覧で確認できます。
 4. **「登録を実行」を押す**:
@@ -243,7 +243,7 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 - **フォント・文字サイズ**: 7 種類のフォントプリセットに加え、PC にインストールされている任意のフォント名を直接入力して適用できます。文字サイズも「小 / 標準 / 大」から選択可能です。
 
 ### 8.2 ぷかりんについて
-**「管理 ▾」→「ぷかりんについて」** から、ロゴ・アプリ紹介・バージョン表記（`v0.3-beta`）・開発者情報（Noir Ys / X: `@noir_ys_`）を確認できます。
+**「管理 ▾」→「ぷかりんについて」** から、ロゴ・アプリ紹介・バージョン表記（`v0.3.1-beta`）・開発者情報（Noir Ys / X: `@noir_ys_`）を確認できます。
 
 ---
 
@@ -301,7 +301,7 @@ FFXIV ボイジャー（潜水艦）探索ログ管理アプリ **ぷかりん (
 ## 10. English Quick Guide
 
 1. **Launch & Language Switching**:
-   - Extract `PukaRin-v0.3-beta-win64.zip` into a dedicated folder and double-click `pukarin.exe` (or run `.\pukarin.exe -db .\sample\pukarin.db` to preview with sample data).
+   - Extract `PukaRin-v0.3.1-beta-win64.zip` into a dedicated folder and double-click `pukarin.exe` (or run `.\pukarin.exe -db .\sample\pukarin.db` to preview with sample data).
    - Click the **`EN` / `日本語`** button in the top-right header to switch immediately between English and Japanese, or choose **Auto / 日本語 / English** under **Manage ▾ → Theme & Display Settings**.
 2. **Importing EN & JP Voyage Logs (`Log Register`)**:
    - Paste chat logs directly (**Paste Log**) or drag & drop / select `.txt` log files (**Select Files**; UTF-8 / UTF-16 / Shift-JIS auto-detected).
